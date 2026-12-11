@@ -92,7 +92,7 @@ dasel put -f "$BEACOND_CONFIG/config.toml" -v ":$PROMETHEUS_PORT" instrumentatio
 dasel put -f "$BEACOND_CONFIG/app.toml" -v "$JWT_PATH" beacon-kit.engine.jwt-secret-path
 dasel put -f "$BEACOND_CONFIG/app.toml" -v "$BEACOND_CONFIG/kzg-trusted-setup.json" beacon-kit.kzg.trusted-setup-path
 dasel put -f "$BEACOND_CONFIG/app.toml" -v "$WALLET_ADDRESS_FEE_RECIPIENT" beacon-kit.payload-builder.suggested-fee-recipient
-dasel put -f "$BEACOND_CONFIG/app.toml" -v "http://$CHAIN_SPEC-execution:$EL_AUTHRPC_PORT" beacon-kit.engine.rpc-dial-url
+dasel put -f "$BEACOND_CONFIG/app.toml" -v "http://berachain-$CHAIN_SPEC-execution:$EL_AUTHRPC_PORT" beacon-kit.engine.rpc-dial-url
 
 echo "✓ Config files updated"
 
