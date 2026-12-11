@@ -32,7 +32,9 @@ services:
     networks:
       default:
         aliases:
-          - ${CHAIN_SPEC}-execution
+          # Unique on purpose: this network is shared with other stacks, and a generic alias (e.g. mainnet-execution)
+          # can also be set by another stack, so the Engine API URL would resolve to the wrong node.
+          - berachain-${CHAIN_SPEC}-execution
     volumes:
       - reth-el-data:/var/lib/reth
       - common-data:/common
