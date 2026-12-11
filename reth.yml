@@ -7,7 +7,9 @@ x-logging: &logging
       tag: '{{.ImageName}}|{{.Name}}|{{.ImageFullID}}|{{.FullID}}'
 
 services:
-  execution:
+  # Unique service name (not "execution"), see beacond.yml. The container name is kept stable.
+  berachain-execution:
+    container_name: berachain-execution-1
     restart: "unless-stopped"
     build:
       context: ./reth
@@ -42,7 +44,7 @@ services:
       - ${EL_P2P_PORT}:${EL_P2P_PORT}/tcp
       - ${EL_P2P_PORT}:${EL_P2P_PORT}/udp
     depends_on:
-      - consensus
+      - berachain-consensus
     <<: *logging
     entrypoint:
       - docker-entrypoint.sh

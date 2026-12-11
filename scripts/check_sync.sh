@@ -18,8 +18,8 @@ Options:
 
 Examples:
   ./check_sync.sh --public-rpc https://berachain.drpc.org
-  ./check_sync.sh --compose-service execution --public-rpc https://berachain.drpc.org
-  CONTAINER=execution-1 PUBLIC_RPC=https://berachain.drpc.org ./check_sync.sh
+  ./check_sync.sh --compose-service berachain-execution --public-rpc https://berachain.drpc.org
+  CONTAINER=berachain-execution-1 PUBLIC_RPC=https://berachain.drpc.org ./check_sync.sh
 EOF
 }
 

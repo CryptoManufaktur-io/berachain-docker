@@ -7,7 +7,10 @@ x-logging: &logging
       tag: '{{.ImageName}}|{{.Name}}|{{.ImageFullID}}|{{.FullID}}'
 
 services:
-  consensus:
+  # Unique service name (not "consensus"): the service name is also a DNS alias on the shared external network, and other
+  # stacks that use the same generic name would otherwise be resolved to this node. The container name is kept stable.
+  berachain-consensus:
+    container_name: berachain-consensus-1
     restart: unless-stopped
     build:
       context: ./beacond
