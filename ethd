@@ -3,7 +3,7 @@ set -Eeuo pipefail
 
 __project_name="Berachain Docker"
 __app_name="Berachain node"
-__sample_service="consensus"
+__sample_service="berachain-consensus"
 __docker_exe="docker"
 __compose_exe="docker compose"
 __compose_upgraded=0
@@ -19,13 +19,13 @@ status() {
     *beacond.yml* )
       echo "----------------------------------------"
       echo "Consensus status"
-      __docompose exec consensus beacond --home /beacond status | jq;
+      __docompose exec berachain-consensus beacond --home /beacond status | jq;
       echo
       ;;&
     *reth.yml* )
       echo "----------------------------------------"
       echo "Reth Current block number"
-      __docompose exec execution curl --location 'http://localhost:8545' \
+      __docompose exec berachain-execution curl --location 'http://localhost:8545' \
         --header 'Content-Type: application/json' \
         --data '{
           "jsonrpc":"2.0",
@@ -48,11 +48,11 @@ version() {
 # Adjust for your clients and how to check their version
   case "${__value}" in
     *beacond.yml* )
-      __docompose exec consensus beacond version
+      __docompose exec berachain-consensus beacond version
       echo
       ;;&
     *reth.yml* )
-      __docompose exec execution bera-reth --version
+      __docompose exec berachain-execution bera-reth --version
       echo
       ;;&
   esac
@@ -60,7 +60,7 @@ version() {
 
 check-sync() {
   if [[ $# -eq 0 ]]; then
-    bash scripts/check_sync.sh --public-rpc https://berachain.drpc.org  --compose-service execution --local-rpc http://127.0.0.1:8545 || true
+    bash scripts/check_sync.sh --public-rpc https://berachain.drpc.org  --compose-service berachain-execution --local-rpc http://127.0.0.1:8545 || true
   else
     bash scripts/check_sync.sh "$@" || true
   fi

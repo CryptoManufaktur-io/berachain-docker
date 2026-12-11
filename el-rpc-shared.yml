@@ -1,5 +1,5 @@
 services:
-  execution:
+  berachain-execution:
     ports:
       - ${EL_RPC_PORT}:${EL_RPC_PORT}/tcp
       - ${EL_WSRPC_PORT}:${EL_WSRPC_PORT}/tcp
